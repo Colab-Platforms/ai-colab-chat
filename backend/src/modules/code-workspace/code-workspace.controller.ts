@@ -47,6 +47,14 @@ export const getProject = handle("get project", async (req) => ({
   message: "Project fetched",
 }));
 
+export const getProjectSeo = handle("check project SEO", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  return {
+    data: await codeWorkspaceService.getProjectSeo(req.user!.id, projectId(req)),
+    message: "SEO checks completed",
+  };
+});
+
 export const updateProject = handle("update project", async (req) => {
   const { title } = validate<{ title: string }>(updateProjectSchema, req.body);
   return { data: await codeWorkspaceService.renameProject(req.user!.id, projectId(req), title), message: "Project updated" };

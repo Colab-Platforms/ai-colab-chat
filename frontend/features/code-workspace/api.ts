@@ -1,5 +1,5 @@
 import api from "@/lib/api";
-import type { CodeProjectDto, CodeProjectSummaryDto, CodeVersionDto } from "./types";
+import type { CodeProjectDto, CodeProjectSummaryDto, CodeSeoCheck, CodeVersionDto } from "./types";
 
 // REST calls for backend/src/modules/code-workspace (mounted at /api/code-projects).
 // All responses use the app-wide { status, data, message } envelope.
@@ -10,6 +10,9 @@ export const codeWorkspaceApi = {
 
   getProject: (id: number) =>
     api.get<{ data: CodeProjectDto }>(`/code-projects/${id}`).then((r) => r.data.data),
+
+  getSeoChecks: (id: number) =>
+    api.get<{ data: CodeSeoCheck[] }>(`/code-projects/${id}/seo`).then((r) => r.data.data),
 
   renameProject: (id: number, title: string) => api.patch(`/code-projects/${id}`, { title }),
 

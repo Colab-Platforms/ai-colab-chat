@@ -39,6 +39,13 @@ export interface CodeVersionDto {
   fileCount: number;
 }
 
+export interface CodeSeoCheck {
+  id: string;
+  label: string;
+  path: "index.html";
+  issue: string | null;
+}
+
 /** SSE events the backend emits for a code-workspace turn. */
 export type CodeStreamEvent =
   | {

@@ -10,6 +10,7 @@ const authed = auth("USER", "ADMIN", "SUPERADMIN");
 
 router.get("/", authed, controller.listProjects);
 router.get("/:id", authed, controller.getProject);
+router.get("/:id/seo", authed, controller.getProjectSeo);
 router.patch("/:id", authed, controller.updateProject);
 router.delete("/:id", authed, controller.deleteProject);
 

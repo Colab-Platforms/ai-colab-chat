@@ -2,6 +2,7 @@ import prisma from "@root/prisma.js";
 import { ApiError } from "@/utils/ApiError.js";
 import STATUS_CODES from "@/utils/statusCodes.js";
 import { languageFromPath, normalizeCodePath } from "./code-workspace.parser.js";
+import { checkProjectSeo } from "./code-workspace.seo.js";
 import {
   MAX_FILE_CHARS,
   MAX_FILES_PER_PROJECT,
@@ -192,6 +193,16 @@ export async function getProject(userId: number, projectId: number) {
   });
   if (!project) throw new ApiError("Project not found", STATUS_CODES.NOT_FOUND);
   return project;
+}
+
+export async function getProjectSeo(userId: number, projectId: number) {
+  const project = await requireProject(userId, projectId);
+  assertNotGenerating(project.status);
+  const file = await prisma.codeFile.findUnique({
+    where: { projectId_path: { projectId, path: "index.html" } },
+    select: { content: true },
+  });
+  return checkProjectSeo(file?.content);
 }
 
 export async function saveFile(userId: number, projectId: number, rawPath: unknown, content: string) {

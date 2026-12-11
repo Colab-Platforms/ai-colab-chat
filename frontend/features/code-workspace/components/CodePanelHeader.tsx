@@ -20,6 +20,7 @@ import { downloadFile, downloadProjectZip } from "../lib/download";
 import { writePreviewHandoff } from "../lib/previewHandoff";
 import { codeWorkspace, useCodeWorkspace } from "../store/codeWorkspaceStore";
 import type { CodeVersionDto } from "../types";
+import { CodeSeoDialog } from "./CodeSeoDialog";
 
 const SOURCE_LABEL: Record<CodeVersionDto["source"], string> = {
   AI: "AI",
@@ -122,7 +123,7 @@ export function CodePanelHeader({
   const previewDisabled = !project.previewable && !isGenerating;
 
   return (
-    <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border/50 px-3">
+    <div className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-border/50 px-3 py-1.5">
       <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-200">
         <Code2 className="h-4 w-4" />
       </div>
@@ -222,6 +223,8 @@ export function CodePanelHeader({
           </Button>
         </>
       )}
+
+      <CodeSeoDialog key={project.id} projectId={project.id} />
 
       <VersionsMenu />
 
