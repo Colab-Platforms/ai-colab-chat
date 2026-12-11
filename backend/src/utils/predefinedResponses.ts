@@ -1,5 +1,5 @@
 /**
- * Predefined response engine for AI Colab Chat.
+ * Predefined response engine for Colab Platforms AI.
  *
  * Intercepts common/greeting/identity queries before they reach OpenRouter,
  * responding with platform-branded answers regardless of which model is selected.
@@ -16,7 +16,7 @@
 // Platform identity copy (edit here to update all responses at once)
 // ---------------------------------------------------------------------------
 
-const PLATFORM_NAME = "AI Colab Chat";
+const PLATFORM_NAME = "Colab Platforms AI";
 
 const RESPONSES = {
   greeting: `Hello! Welcome to **${PLATFORM_NAME}**. How can I help you today?`,

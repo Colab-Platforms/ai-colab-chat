@@ -68,8 +68,8 @@ export default function JoinOrgPage() {
         <Card className="w-full rounded-[28px] border border-border/60 bg-[#e7e4eb] shadow-2xl dark:bg-muted/40">
           <CardHeader className="space-y-2 text-center">
             <div className="mx-auto">
-              <Image src="/black.webp" alt="AI Colab" width={90} height={90} className="h-auto dark:hidden" priority />
-              <Image src="/white.webp" alt="AI Colab" width={90} height={90} className="hidden h-auto dark:block" priority />
+              <Image src="/black.webp" alt="Colab Platforms AI" width={90} height={90} className="h-auto dark:hidden" priority />
+              <Image src="/white.webp" alt="Colab Platforms AI" width={90} height={90} className="hidden h-auto dark:block" priority />
             </div>
             {loading ? null : invite ? (
               <>

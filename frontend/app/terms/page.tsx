@@ -18,7 +18,7 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     title: "1. Acceptance of Terms",
     body: (
       <p>
-        By creating an account or using AI Colab (the &quot;Service&quot;), you agree to be
+        By creating an account or using Colab Platforms AI (the &quot;Service&quot;), you agree to be
         bound by these Terms of Use (&quot;Terms&quot;). If you do not agree to these Terms,
         do not use the Service. We may update these Terms from time to time; continued
         use of the Service after changes take effect constitutes acceptance of the
@@ -30,7 +30,7 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     title: "2. Description of Service",
     body: (
       <p>
-        AI Colab is a multi-model AI chat platform that lets you send prompts to one or
+        Colab Platforms AI is a multi-model AI chat platform that lets you send prompts to one or
         more third-party large language model (LLM) providers through a single
         interface, compare responses, and manage conversations, projects, and
         assistants.
@@ -122,7 +122,7 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     body: (
       <p>
         The Service, including its interface, branding, and underlying software, is
-        owned by AI Colab and its licensors and is protected by applicable
+        owned by Colab Platforms AI and its licensors and is protected by applicable
         intellectual property laws. These Terms do not grant you any rights to our
         trademarks or branding.
       </p>
@@ -146,7 +146,7 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
       <p>
         The Service is provided &quot;as is&quot; and &quot;as available&quot; without
         warranties of any kind, express or implied. To the maximum extent permitted by
-        law, AI Colab will not be liable for any indirect, incidental, special, or
+        law, Colab Platforms AI will not be liable for any indirect, incidental, special, or
         consequential damages, or for any loss of data, profits, or goodwill arising
         from your use of the Service or reliance on any AI-generated output.
       </p>
@@ -186,8 +186,8 @@ export default function TermsPage() {
       <header className="border-b border-border/60">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2">
-            <Image src="/black.webp" alt="AI Colab" width={70} height={28} className="dark:hidden h-6 w-auto" priority />
-            <Image src="/white.webp" alt="AI Colab" width={70} height={28} className="hidden dark:block h-6 w-auto" priority />
+            <Image src="/black.webp" alt="Colab Platforms AI" width={70} height={28} className="dark:hidden h-6 w-auto" priority />
+            <Image src="/white.webp" alt="Colab Platforms AI" width={70} height={28} className="hidden dark:block h-6 w-auto" priority />
           </Link>
           <Link
             href="/"

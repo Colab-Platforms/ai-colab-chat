@@ -1,5 +1,6 @@
-import { BusinessFrame } from "@/components/business/business-frame";
-import { publicMetadata } from "@/lib/seo";
+import { BusinessLanding } from "@/components/business/business-landing";
+import { BUSINESS_FAQ } from "@/lib/business-facts";
+import { publicMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata = publicMetadata({
   title: "Colab Platforms AI for Business",
@@ -8,17 +9,25 @@ export const metadata = publicMetadata({
   path: "/business",
 });
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  url: `${SITE_URL}/business`,
+  mainEntity: BUSINESS_FAQ.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
 export default function BusinessPage() {
   return (
     <>
-      <header className="sr-only">
-        <h1>Every top AI model, one workspace for your whole team</h1>
-        <p>
-          Give your team the world’s best AI in one simple workspace. Write,
-          research and create faster, with one login and one bill.
-        </p>
-      </header>
-      <BusinessFrame />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <BusinessLanding />
     </>
   );
 }

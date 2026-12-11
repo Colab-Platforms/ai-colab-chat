@@ -16,11 +16,8 @@ import { Button } from "../../ui/button";
 import { useTheme } from "@/context/theme-context";
 import { EASE } from "@/components/landing/components/motionVariants";
 
-export function Navbar({ scrolled }: { scrolled?: boolean } = {}) {
-  const [windowScrolled, setIsScrolled] = useState(false);
-  // Pages whose content scrolls inside a frame (e.g. /business) report their
-  // own scroll state so the navbar floats the same way as on the landing page.
-  const isScrolled = scrolled ?? windowScrolled;
+export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
@@ -37,8 +34,8 @@ export function Navbar({ scrolled }: { scrolled?: boolean } = {}) {
     // Section links live on the landing page; from /business, go back there.
     href: link.href.startsWith("#") && pathname !== "/" ? `/${link.href}` : link.href,
   }));
-  // A plain <a> on purpose: from /business it changes only the hash, which the
-  // embedded business page listens for to scroll to its lead form.
+  // A plain <a> on purpose: on /business it only changes the hash, so the browser
+  // scrolls straight to the demo form.
   const demoHref = "/business#demo";
 
   useMotionValueEvent(scrollY, "change", (latest) => {

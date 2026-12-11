@@ -140,7 +140,7 @@ export default function VoiceChatsPage() {
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Voice Chats</h1>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Every conversation you've had with ColabAI out loud, saved just like a normal chat.
+              Every conversation you've had with Colab Platforms AI out loud, saved just like a normal chat.
             </p>
           </div>
           <button
@@ -233,7 +233,7 @@ export default function VoiceChatsPage() {
             <p className="text-xs text-muted-foreground mt-1 max-w-sm">
               {debouncedSearch
                 ? "Try a different search term."
-                : "Start a conversation with ColabAI and it'll show up here, just like a normal chat."}
+                : "Start a conversation with Colab Platforms AI and it'll show up here, just like a normal chat."}
             </p>
           </div>
         ) : viewMode === "grid" ? (

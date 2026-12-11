@@ -785,7 +785,7 @@ export function ChatLayoutView({ children }: { children: React.ReactNode }) {
             <Menu className="w-5 h-5" />
           </Button>
           <span className="font-semibold text-sm">
-            {activeAssistantTheme?.name || "AI Colab"}
+            {activeAssistantTheme?.name || "Colab Platforms AI"}
           </span>
           <div className="shrink-0">
             <DropdownMenu>

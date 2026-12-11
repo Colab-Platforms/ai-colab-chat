@@ -162,7 +162,7 @@ class MessageService {
       apiKey,
       defaultHeaders: {
         "HTTP-Referer": process.env.FRONTEND_URL || "http://localhost:3000",
-        "X-Title": "AI Colab Chat",
+        "X-Title": "Colab Platforms AI",
       },
     });
 

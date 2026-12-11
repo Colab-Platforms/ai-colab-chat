@@ -2,7 +2,9 @@ import { Resend } from "resend";
 import { ApiError } from "./ApiError.js";
 import STATUS_CODES from "./statusCodes.js";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Created on first use: the Resend constructor throws without a key, which would
+// otherwise stop the whole server from starting.
+let resend: Resend | undefined;
 
 const getFromAddress = () => {
   // Try to use configured environment variables, fallback to Resend onboarding default
@@ -28,6 +30,8 @@ export const sendEmail = async (payload: SendEmailPayload) => {
       STATUS_CODES.SERVER_ERROR,
     );
   }
+
+  resend ??= new Resend(process.env.RESEND_API_KEY);
 
   const { error } = await resend.emails.send({
     from,
@@ -161,7 +165,7 @@ const renderOtpTemplate = ({
     <div class="wrap">
       <div class="card">
         <div class="header">
-          <div class="app">AI Colab Chat</div>
+          <div class="app">Colab Platforms AI</div>
         </div>
         <div class="content">
           <h1 class="title">${title}</h1>
@@ -170,12 +174,12 @@ const renderOtpTemplate = ({
           <p class="meta">Use this OTP to ${action}. It expires in 10 minutes.</p>
           <p class="meta">If you did not request this, you can safely ignore this email.</p>
         </div>
-        <div class="footer">This is an automated message from AI Colab Chat.</div>
+        <div class="footer">This is an automated message from Colab Platforms AI.</div>
       </div>
     </div>
   </body>
 </html>`;
-  const text = `AI Colab Chat\n\n${title}\n${subtitle}\n\nOTP: ${otp}\nUse this OTP to ${action}. It expires in 10 minutes.\n\nIf you did not request this, you can ignore this email.`;
+  const text = `Colab Platforms AI\n\n${title}\n${subtitle}\n\nOTP: ${otp}\nUse this OTP to ${action}. It expires in 10 minutes.\n\nIf you did not request this, you can ignore this email.`;
   return { html, text };
 };
 
@@ -212,7 +216,7 @@ export const sendOtpEmail = async (
 
   await sendEmail({
     to,
-    subject: `${title} - AI Colab Chat`,
+    subject: `${title} - Colab Platforms AI`,
     text: template.text,
     html: template.html,
   });

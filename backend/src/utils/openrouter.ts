@@ -6,7 +6,7 @@ const getOpenRouterClient = () =>
     apiKey: process.env.OPENROUTER_API_KEY || "",
     defaultHeaders: {
       "HTTP-Referer": process.env.FRONTEND_URL || "http://localhost:3000",
-      "X-Title": "AI Colab Chat",
+      "X-Title": "Colab Platforms AI",
     },
   });
 

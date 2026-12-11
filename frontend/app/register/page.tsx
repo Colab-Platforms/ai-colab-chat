@@ -160,7 +160,7 @@ export default function RegisterPage() {
             <div className="mx-auto">
               <Image
                 src="/black.webp"
-                alt="AI Colab"
+                alt="Colab Platforms AI"
                 width={90}
                 height={90}
                 className="dark:hidden h-auto"
@@ -168,7 +168,7 @@ export default function RegisterPage() {
               />
               <Image
                 src="/white.webp"
-                alt="AI Colab"
+                alt="Colab Platforms AI"
                 width={90}
                 height={90}
                 className="hidden dark:block h-auto"
@@ -180,7 +180,7 @@ export default function RegisterPage() {
             </CardTitle>
             <CardDescription className="-mt-3">
               {step === "register"
-                ? "Get started with AI Colab Chat"
+                ? "Get started with Colab Platforms AI"
                 : `Enter the OTP sent to ${pendingEmail}`}
             </CardDescription>
           </CardHeader>

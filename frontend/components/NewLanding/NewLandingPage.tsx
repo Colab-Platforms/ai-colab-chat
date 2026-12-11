@@ -11,6 +11,7 @@ import { useAuth } from "@/context/auth-context";
 import { useTheme } from "@/context/theme-context";
 import { getPlanFeatureLines } from "@/lib/planFeatures";
 import { FAQ_DATA, FALLBACK_PLANS } from "@/lib/marketing-facts";
+import { ICON_FONT_URL, TEXT_FONT_URL } from "@/lib/icon-font";
 
 // ─────────────────────────────────────────────────────
 //  Assets (copied from netlify-home into /public/new-landing/ref)
@@ -169,8 +170,8 @@ const TABS: [string, string, string, string, string][] = [
 ];
 
 const featImg = (k: string, theme: string) =>
-  k === "video" ? `${A}/feat/video-${theme}-fix.png`
-  : k === "agents" ? `${A}/feat/agent_${theme === "dark" ? "black" : "white"}_bg.png`
+  k === "video" ? `${A}/feat/video-${theme}-fix.webp`
+  : k === "agents" ? `${A}/feat/agent_${theme === "dark" ? "black" : "white"}_bg.webp`
   : `${A}/feat/${k}-${theme}.webp`;
 
 function Features({ theme, w }: { theme: string; w: number }) {
@@ -267,7 +268,7 @@ function Features({ theme, w }: { theme: string; w: number }) {
                     <span
                       key={k}
                       role="img"
-                      aria-label={`Colab AI ${title}`}
+                      aria-label={`Colab Platforms AI ${title}`}
                       style={{ position: "absolute", inset: 0, backgroundImage: `url(${featImg(k, theme)})`, backgroundSize: k === "agents" ? "contain" : "cover", backgroundPosition: k === "agents" ? "center" : "left top", backgroundRepeat: "no-repeat", opacity: i === tab ? 1 : 0, transform: `scale(${i === tab ? 1 : 1.03})`, transition: "opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)" }}
                     />
                   ))}
@@ -336,7 +337,7 @@ function Benefits({ dark, w }: { dark: boolean; w: number }) {
   return (
     <section id="benefits" className="cl-s" style={{ padding: sectionPad }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", flexDirection: "column", gap: "clamp(28px,4vw,44px)" }}>
-        <SectionHead label="What you get" title="Ask once. Get answers from every AI model." blurb="Colab AI finds the right context, helps you take the next step and improves how work gets done." />
+        <SectionHead label="What you get" title="Ask once. Get answers from every AI model." blurb="Colab Platforms AI finds the right context, helps you take the next step and improves how work gets done." />
         <div
           className="cl-noscroll"
           style={{
@@ -429,7 +430,7 @@ function Benefits({ dark, w }: { dark: boolean; w: number }) {
 const REVIEWS: [string, string, string, string, string][] = [
   ["Rolling context windows mean I never lose details during research sessions. Highly recommended for any engineering or design team.", "Briana Patton", "Product Owner", "BP", "oklch(0.58 0.19 290)"],
   ["Attaching code/wireframes and getting feedback from three different models side-by-side saves us hours of iteration every single day.", "Elena Rostova", "Lead Designer", "ER", "oklch(0.6 0.14 255)"],
-  ["One plan for every AI model solved all our subscription headaches. Our developers are 2x more productive with Colab AI.", "Omar Raza", "CTO", "OR", "oklch(0.62 0.15 160)"],
+  ["One plan for every AI model solved all our subscription headaches. Our developers are 2x more productive with Colab Platforms AI.", "Omar Raza", "CTO", "OR", "oklch(0.62 0.15 160)"],
 ];
 
 function Testimonials({ w }: { w: number }) {
@@ -837,7 +838,7 @@ function Footer({ w }: { w: number }) {
           ))}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-          <span style={{ fontSize: 13, color: "#8E8A99" }}>© Colabplatforms.ai AI, Inc., 2026. All rights reserved</span>
+          <span style={{ fontSize: 13, color: "#8E8A99" }}>© 2026 ColabPlatforms. All rights reserved.</span>
           <div style={{ display: "flex", gap: 4, marginRight: -10 }}>
             {SOCIALS.map((s) => (
               <a key={s.n} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.n} className="cl-flink" style={{ width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", color: "#8E8A99", transition: "color .2s" }}>
@@ -865,10 +866,8 @@ export function NewLandingPage() {
 
   return (
     <SmoothScrollLayout>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=swap"
-      />
+      <link rel="stylesheet" href={TEXT_FONT_URL} />
+      <link rel="stylesheet" href={ICON_FONT_URL} />
       <div className="cl-root">
         <Navbar />
         {/* Hero is intentionally untouched: it owns the SVG wormhole animation. */}

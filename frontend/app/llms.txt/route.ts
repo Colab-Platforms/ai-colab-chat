@@ -27,7 +27,7 @@ function buildLlmsTxt() {
 
 > ${SITE_NAME} is a multi-model chat product: one login to message and compare models, plus document, image, video, specialist and agent tools in the same workspace.
 
-This file summarises the public pages of ${SITE_URL}. It uses only statements already published on those pages. Some on-page questions say "Colab AI"; that shorter label refers to ${SITE_NAME}.
+This file summarises the public pages of ${SITE_URL}. It uses only statements already published on those pages.
 
 ## Product
 - One platform for leading AI models. Ask once, compare answers side by side. No subscription juggling. No context switching.

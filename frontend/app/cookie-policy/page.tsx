@@ -90,8 +90,8 @@ export default function CookiePolicyPage() {
       <header className="border-b border-border/60">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2">
-            <Image src="/black.webp" alt="AI Colab" width={70} height={28} className="dark:hidden h-6 w-auto" priority />
-            <Image src="/white.webp" alt="AI Colab" width={70} height={28} className="hidden dark:block h-6 w-auto" priority />
+            <Image src="/black.webp" alt="Colab Platforms AI" width={70} height={28} className="dark:hidden h-6 w-auto" priority />
+            <Image src="/white.webp" alt="Colab Platforms AI" width={70} height={28} className="hidden dark:block h-6 w-auto" priority />
           </Link>
           <Link
             href="/"

@@ -74,7 +74,7 @@ export default function TabsShowcase() {
           {/* Top Right: Description Text */}
           <div className="text-lg text-neutral-400 leading-relaxed max-w-lg">
             <p>
-              ColabAI is an AI agent that turns <br className="hidden sm:inline" />
+              Colab Platforms AI is an AI agent that turns <br className="hidden sm:inline" />
               conversation into execution, <br className="hidden sm:inline" />
               delivering clear answers in seconds.
             </p>

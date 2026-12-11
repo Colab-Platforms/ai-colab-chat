@@ -270,10 +270,10 @@ const multipartBody = (
 const openapiDefinition = {
   openapi: "3.1.0",
   info: {
-    title: "AI Colab Chat Backend API",
+    title: "Colab Platforms AI Backend API",
     version: "1.0.0",
     description:
-      "Production OpenAPI documentation for the AI Colab Chat backend. The API uses role-based JWT access with USER, ADMIN, and SUPERADMIN roles.",
+      "Production OpenAPI documentation for the Colab Platforms AI backend. The API uses role-based JWT access with USER, ADMIN, and SUPERADMIN roles.",
   },
   servers: [
     {

@@ -124,7 +124,7 @@ export default function ForgotPasswordPage() {
             <div className="mx-auto">
               <Image
                 src="/black.webp"
-                alt="AI Colab"
+                alt="Colab Platforms AI"
                 width={90}
                 height={90}
                 className="dark:hidden h-auto"
@@ -132,7 +132,7 @@ export default function ForgotPasswordPage() {
               />
               <Image
                 src="/white.webp"
-                alt="AI Colab"
+                alt="Colab Platforms AI"
                 width={90}
                 height={90}
                 className="hidden dark:block h-auto"

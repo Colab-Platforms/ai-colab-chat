@@ -31,14 +31,14 @@ function buildReminderContent(input: {
       ? `Your ${input.planName} plan expires today`
       : `${input.planName} renewal reminder`;
 
-  const text = `Hi ${userName},\n\nYour ${input.planName} subscription expires ${when} (${expiryText}). Renew to continue uninterrupted access.\n\nAI Colab Chat`;
+  const text = `Hi ${userName},\n\nYour ${input.planName} subscription expires ${when} (${expiryText}). Renew to continue uninterrupted access.\n\nColab Platforms AI`;
   const html = `
     <div style="font-family: Inter, Arial, sans-serif; line-height: 1.5; color: #111827;">
       <h2 style="margin:0 0 12px;">Renewal reminder</h2>
       <p>Hi ${userName},</p>
       <p>Your <strong>${input.planName}</strong> subscription expires <strong>${when}</strong> (${expiryText}).</p>
       <p>Renew to continue uninterrupted access.</p>
-      <p style="margin-top:20px;">AI Colab Chat</p>
+      <p style="margin-top:20px;">Colab Platforms AI</p>
     </div>
   `;
   return { subject, text, html };

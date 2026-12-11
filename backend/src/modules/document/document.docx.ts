@@ -791,7 +791,7 @@ export const renderSpecToDocx = async (
   const showPageNumbers = spec.showPageNumbers !== false;
 
   const doc = new Document({
-    creator: spec.author || "AI Colab Chat",
+    creator: spec.author || "Colab Platforms AI",
     title: spec.title,
     description: spec.subtitle,
     numbering: {
