@@ -34,6 +34,7 @@ export function Navbar() {
     // Section links live on the landing page; from /business, go back there.
     href: link.href.startsWith("#") && pathname !== "/" ? `/${link.href}` : link.href,
   }));
+  const marketPilotHref = "https://marketing.colabplatforms.ai/";
   // A plain <a> on purpose: on /business it only changes the hash, so the browser
   // scrolls straight to the demo form.
   const demoHref = "/business#demo";
@@ -97,6 +98,23 @@ export function Navbar() {
                   </Link>
                 </li>
               ))}
+              <li className="flex items-center gap-8">
+                <span
+                  aria-hidden="true"
+                  className="h-5 w-px bg-gray-300 dark:bg-gray-700"
+                />
+                <a
+                  href={marketPilotHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative font-semibold text-gray-900 dark:text-white hover:text-landing-primary transition-colors duration-300"
+                >
+                  MarketPilot
+                  <sup className="ml-0.5 text-[10px] font-medium text-[#6A45D9] dark:text-[#B9A3FF]">
+                    New
+                  </sup>
+                </a>
+              </li>
             </ul>
           </div>
           <div className="flex items-center gap-4">
@@ -196,6 +214,20 @@ export function Navbar() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={marketPilotHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-2xl px-4 py-2.5 text-sm font-semibold text-gray-900 dark:text-white hover:bg-gray-100/80 dark:hover:bg-gray-900/70 hover:text-landing-primary transition-colors"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    MarketPilot
+                    <sup className="ml-0.5 text-[10px] font-medium text-[#6A45D9] dark:text-[#B9A3FF]">
+                      New
+                    </sup>
+                  </a>
+                </li>
                 <li>
                   <Link
                     href="/support"
