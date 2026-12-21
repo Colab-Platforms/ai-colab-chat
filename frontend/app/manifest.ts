@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AI Colab Chat",
-    short_name: "AI Colab",
+    name: "Colab Platforms AI",
+    short_name: "Colab",
     description: "AI-powered multi-model chat platform",
     start_url: "/",
     display: "standalone",

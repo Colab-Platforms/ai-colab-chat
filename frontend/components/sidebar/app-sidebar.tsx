@@ -91,8 +91,8 @@ export function AppSidebar({
       <TooltipProvider delayDuration={0}>
         <div className="h-full flex flex-col items-center bg-sidebar text-sidebar-foreground w-[64px] min-w-[64px] py-3 gap-1">
           <div className="mb-1">
-            <Image src="/black.webp" alt="AI Colab" width={30} height={30} className="dark:hidden opacity-90 h-auto" priority />
-            <Image src="/white.webp" alt="AI Colab" width={30} height={30} className="hidden dark:block opacity-90 h-auto" priority />
+            <Image src="/black.webp" alt="Colab Platforms AI" width={30} height={30} className="dark:hidden opacity-90 h-auto" priority />
+            <Image src="/white.webp" alt="Colab Platforms AI" width={30} height={30} className="hidden dark:block opacity-90 h-auto" priority />
           </div>
 
           <Tooltip>
@@ -190,8 +190,8 @@ export function AppSidebar({
     <div className="h-full flex flex-col bg-sidebar text-sidebar-foreground w-full">
       {!hideHeader && <div className="px-4 pt-4 pb-3 flex items-center justify-between">
         <div>
-          <Image src="/black.webp" alt="AI Colab" width={70} height={28} className="dark:hidden opacity-90 h-auto" priority />
-          <Image src="/white.webp" alt="AI Colab" width={70} height={28} className="hidden dark:block opacity-90 h-auto" priority />
+          <Image src="/black.webp" alt="Colab Platforms AI" width={70} height={28} className="dark:hidden opacity-90 h-auto" priority />
+          <Image src="/white.webp" alt="Colab Platforms AI" width={70} height={28} className="hidden dark:block opacity-90 h-auto" priority />
         </div>
         <div className="flex items-center gap-1">
           {onMobileClose && (

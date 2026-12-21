@@ -1,0 +1,26 @@
+/* Extra tokens and rules for /business, layered on the landing theme (.cl-root). */
+.cl-root.biz {
+  --danger: oklch(0.58 0.18 25); --dots: rgba(24,22,29,.07); --tint: #f1ecff;
+  --sec: #131217; --sec-card: #1b1a21; --sec-line: #2a2832;
+  font-family: 'Geist', var(--font-geist-sans), system-ui, sans-serif;
+}
+.dark .cl-root.biz {
+  --danger: oklch(0.7 0.16 25); --dots: rgba(255,255,255,.06); --tint: #1f1b2e;
+  --sec: #1a1626; --sec-card: #211d2e; --sec-line: #342e47;
+}
+.biz section[id] { scroll-margin-top: 72px; }
+
+@keyframes biz-skel { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes biz-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes biz-wave { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.biz-marquee:hover { animation-play-state: paused; }
+
+/* Card rows become a swipeable carousel on phones. */
+@media (max-width: 599px) {
+  .cl-root.biz .biz-car {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
+    overflow-x: auto; margin: -10px -16px 0; padding: 10px 16px 12px;
+    scroll-padding-left: 16px; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .cl-root.biz .biz-car > * { scroll-snap-align: start; }
+}

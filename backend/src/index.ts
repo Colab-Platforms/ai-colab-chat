@@ -58,7 +58,7 @@ app.use(
   swaggerUi.serve,
   swaggerUi.setup(swaggerSpec, {
     explorer: true,
-    customSiteTitle: "AI Colab Chat API Docs",
+    customSiteTitle: "Colab Platforms AI API Docs",
     swaggerOptions: {
       docExpansion: "full",
       defaultModelsExpandDepth: -1,
@@ -77,7 +77,7 @@ app.use(
   swaggerUi.serve,
   swaggerUi.setup(userSwaggerSpec, {
     explorer: true,
-    customSiteTitle: "AI Colab Chat User API Docs",
+    customSiteTitle: "Colab Platforms AI User API Docs",
     customCss: ".swagger-ui .topbar { display: none }",
   }),
 );
@@ -87,7 +87,7 @@ app.use(
   swaggerUi.serve,
   swaggerUi.setup(adminSwaggerSpec, {
     explorer: true,
-    customSiteTitle: "AI Colab Chat Admin API Docs",
+    customSiteTitle: "Colab Platforms AI Admin API Docs",
     customCss: ".swagger-ui .topbar { display: none }",
   }),
 );

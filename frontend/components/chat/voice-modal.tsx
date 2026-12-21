@@ -31,7 +31,7 @@ interface VoiceModalProps {
 
 // Hue in degrees (0-360), applied as a shift over the orb's base
 // purple/cyan gradient distinct per state so the color itself signals
-// what ColabAI is doing, not just the animation.
+// what Colab Platforms AI is doing, not just the animation.
 const ORB_HUE: Record<AgentState, number> = {
   connecting: 200,
   idle: 200,
@@ -77,7 +77,7 @@ function Blob({ state }: { state: AgentState }) {
 }
 
 const STATE_LABEL: Record<AgentState, string> = {
-  connecting: "Setting up ColabAI one moment…",
+  connecting: "Setting up Colab Platforms AI one moment…",
   idle: "Ready start talking",
   listening: "Listening…",
   thinking: "Thinking…",

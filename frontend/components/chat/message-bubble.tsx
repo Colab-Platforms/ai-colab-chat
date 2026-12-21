@@ -898,7 +898,7 @@ function CardActions({
       )}
       <Button variant="ghost" size="icon" className="h-7 w-7 rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
         onClick={async () => {
-          if (navigator.share) { try { await navigator.share({ title: "AI Colab", text: resp.content! }); } catch { /**/ } }
+          if (navigator.share) { try { await navigator.share({ title: "Colab Platforms AI", text: resp.content! }); } catch { /**/ } }
           else { navigator.clipboard.writeText(resp.content!); toast.success("Copied for sharing"); }
         }}>
         <Share2 className="w-3.5 h-3.5" />

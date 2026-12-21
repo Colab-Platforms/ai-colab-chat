@@ -39,7 +39,7 @@ const BASE_STEPS: GuideStep[] = [
     target: "body",
     placement: "center",
     skipBeacon: true,
-    title: "👋 Welcome to AI Colab Chat",
+    title: "👋 Welcome to Colab Platforms AI",
     content:
       "Let's take a quick tour so you feel right at home. We'll highlight each key area and explain what it does click Next to begin.",
   },
@@ -99,7 +99,7 @@ const BASE_STEPS: GuideStep[] = [
     skipBeacon: true,
     title: "🚀 You're good to go!",
     content:
-      "That's everything! Send your first message and see what AI Colab Chat can do. You can replay this tour anytime from Settings → Preferences → Startup Guide.",
+      "That's everything! Send your first message and see what Colab Platforms AI can do. You can replay this tour anytime from Settings → Preferences → Startup Guide.",
   },
 ];
 

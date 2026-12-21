@@ -84,7 +84,7 @@ export function PwaInstallPrompt() {
     <div
       className="fixed bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:right-6 md:translate-x-0 z-[999] w-[calc(100%-2rem)] max-w-sm"
       role="dialog"
-      aria-label="Install AI Colab Chat"
+      aria-label="Install Colab Platforms AI"
     >
       <div
         className={cn(
@@ -106,7 +106,7 @@ export function PwaInstallPrompt() {
         {/* Text */}
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-foreground leading-tight">
-            Install Colab AI
+            Install Colab Platforms AI
           </p>
           <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
             {isIos

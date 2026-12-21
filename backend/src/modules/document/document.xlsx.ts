@@ -243,7 +243,7 @@ export const renderSpecToXlsx = async (
   const t = getThemeTokens(theme);
   const workbook = new ExcelJS.Workbook();
 
-  workbook.creator = spec.author || "AI Colab Chat";
+  workbook.creator = spec.author || "Colab Platforms AI";
   workbook.created = new Date();
   workbook.title = spec.title;
 

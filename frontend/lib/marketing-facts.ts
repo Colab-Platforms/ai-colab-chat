@@ -1,8 +1,4 @@
-/**
- * Published marketing facts. Pricing and FAQ copy match the homepage.
- * The on-page FAQ still says "Colab AI"; that shorter label is left in the
- * questions so the visible text and FAQ schema stay identical.
- */
+/** Published marketing facts. Pricing and FAQ copy match the homepage. */
 
 export interface MarketingPlan {
   id: number;
@@ -68,7 +64,7 @@ export const FAQ_DATA: [string, [string, string][]][] = [
     "General",
     [
       [
-        "How does Colab AI work?",
+        "How does Colab Platforms AI work?",
         "Pick one or more AI models, type your message and get answers in one chat. In Multi mode, each model you choose answers the same prompt side by side so you can compare them.",
       ],
       [
@@ -76,8 +72,12 @@ export const FAQ_DATA: [string, [string, string][]][] = [
         "Yes. The Free plan gives you every AI model with about 40 messages a month. No card needed.",
       ],
       [
-        "Who is Colab AI built for?",
-        "Anyone who uses AI for work or study, from writers and students to founders, marketers and developers. Teams can use Colab AI for Business.",
+        "Can I compare ChatGPT, Claude and Gemini in one place?",
+        "Yes. Switch to Multi mode, pick GPT, Claude and Gemini models, and each one answers the same prompt side by side so you can compare them.",
+      ],
+      [
+        "Who is Colab Platforms AI built for?",
+        "Anyone who uses AI for work or study, from writers and students to founders, marketers and developers. Teams can use Colab Platforms AI for Business.",
       ],
       [
         "Can I use multiple AI models at the same time?",
@@ -88,7 +88,7 @@ export const FAQ_DATA: [string, [string, string][]][] = [
         "Yes. You can move between Free, Plus and Pro from Settings. Changes start from your next billing cycle.",
       ],
       [
-        "Does Colab AI work for solo users?",
+        "Does Colab Platforms AI work for solo users?",
         "Yes. Free, Plus and Pro are individual plans. You don’t need a team to sign up.",
       ],
     ],
@@ -101,7 +101,7 @@ export const FAQ_DATA: [string, [string, string][]][] = [
         "Models from OpenAI, Anthropic, Google, DeepSeek, Mistral, Perplexity, Qwen and more, plus image and video models. New models are added as they launch.",
       ],
       [
-        "Can Colab AI create images and videos?",
+        "Can Colab Platforms AI create images and videos?",
         "Yes, on Plus and Pro. Image Studio and Video Studio use top image and video models from a prompt or your own reference images.",
       ],
       [
@@ -126,12 +126,12 @@ export const FAQ_DATA: [string, [string, string][]][] = [
         "In rupees through Cashfree. Every payment comes with a GST invoice.",
       ],
       [
-        "Can I use Colab AI on my phone?",
-        "Yes. Colab AI works in your phone’s browser with the same features as desktop.",
+        "Can I use Colab Platforms AI on my phone?",
+        "Yes. Colab Platforms AI works in your phone’s browser with the same features as desktop.",
       ],
       [
         "Is there a plan for teams?",
-        "Yes. Colab AI for Business adds admin controls, model access settings and one GST invoice for the whole team.",
+        "Yes. Colab Platforms AI for Business adds admin controls, model access settings and one GST invoice for the whole team.",
       ],
     ],
   ],

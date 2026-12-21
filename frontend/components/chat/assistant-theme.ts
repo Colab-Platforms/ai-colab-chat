@@ -1,5 +1,11 @@
 import {
   AlignLeft,
+  Apple,
+  Dumbbell,
+  Footprints,
+  HeartPulse,
+  Moon,
+  Salad,
   BadgeCheck,
   Blocks,
   BookOpen,
@@ -37,7 +43,7 @@ import {
 
 /**
  * Look of an assistant's start screen: one accent colour and six small icons
- * that float around its title. Matched by name so the five built-in
+ * that float around its title. Matched by name so the built-in
  * assistants get a hand-picked look; anything else falls back to a colour
  * taken from its own gradient (or the app accent) and a generic icon set.
  */
@@ -56,6 +62,10 @@ const LOOKS: { match: RegExp; look: AssistantLook }[] = [
   {
     match: /writer|content|copy|blog/i,
     look: { color: "#B8381F", icons: [Quote, Type, PenLine, BookOpen, FileText, AlignLeft] },
+  },
+  {
+    match: /health|fitness|nutrition|wellness/i,
+    look: { color: "#0F7A8A", icons: [HeartPulse, Dumbbell, Apple, Salad, Footprints, Moon] },
   },
   {
     match: /legal|law|advisor|attorney/i,

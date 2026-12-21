@@ -60,7 +60,7 @@ export const sendPaymentConfirmationEmail = async (d: PaymentConfirmationData) =
   <body style="margin:0;background:#f5f7fb;font-family:Inter,Segoe UI,Arial,sans-serif;color:#0f172a">
     <div style="padding:32px 12px">
       <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden">
-        <div style="padding:24px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;font-weight:700;font-size:20px">AI Colab Chat</div>
+        <div style="padding:24px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;font-weight:700;font-size:20px">Colab Platforms AI</div>
         <div style="padding:24px">
           <h1 style="margin:0 0 8px;font-size:22px">Payment successful</h1>
           <p style="margin:0 0 20px;color:#475569;font-size:15px;line-height:1.5">Hi ${name}, thanks for your payment. Your ${plan} plan is now active.</p>
@@ -85,7 +85,7 @@ export const sendPaymentConfirmationEmail = async (d: PaymentConfirmationData) =
 
   await sendEmail({
     to: d.to,
-    subject: `Payment received – Invoice #${d.invoiceNumber} – AI Colab Chat`,
+    subject: `Payment received – Invoice #${d.invoiceNumber} – Colab Platforms AI`,
     text,
     html,
     attachments: d.invoicePdf

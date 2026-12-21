@@ -341,13 +341,13 @@ function SidebarInner({
     try {
       const res = await chatService.share(chatId);
       const shareUrl = `${window.location.origin}/share/${res.data.data.shareId}`;
-      const chatTitle = chats.find((chat) => chat.id === chatId)?.title || "AI Colab Chat";
+      const chatTitle = chats.find((chat) => chat.id === chatId)?.title || "Colab Platforms AI";
 
       if (typeof navigator !== "undefined" && navigator.share) {
         try {
           await navigator.share({
             title: chatTitle,
-            text: "Check out this chat on AI Colab",
+            text: "Check out this chat on Colab Platforms AI",
             url: shareUrl,
           });
           toast.success("Chat shared successfully!");

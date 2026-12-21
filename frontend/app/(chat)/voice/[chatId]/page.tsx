@@ -119,7 +119,7 @@ export default function VoiceChatTranscriptPage() {
             <AudioLines className="w-8 h-8 text-muted-foreground mb-3" />
             <h2 className="text-sm font-semibold">No messages yet</h2>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-              Continue the call to start talking with ColabAI.
+              Continue the call to start talking with Colab Platforms AI.
             </p>
           </div>
         ) : (
