@@ -379,6 +379,22 @@ export const codeWorkspace = {
     }
   },
 
+  acceptSeoChanges(projectId: number, previous: string, content: string, version: number) {
+    const { project } = state;
+    if (project?.id !== projectId || state.isGenerating || !state.files["index.html"]) return;
+    if (contents.get("index.html") !== previous) {
+      void codeWorkspace.refreshProjectInfo();
+      return;
+    }
+
+    contents.set("index.html", content);
+    set({
+      project: { ...project, currentVersion: version },
+      contentRevision: state.contentRevision + 1,
+      editRevision: state.editRevision + 1,
+    });
+  },
+
   /**
    * Re-reads only the project's metadata e.g. currentVersion after the server
    * snapshotted the user's edits for a Vercel publish. File contents are left

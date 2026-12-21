@@ -3,7 +3,9 @@ import type Joi from "joi";
 import { sendResponse } from "@/utils/responseUtils.js";
 import STATUS_CODES from "@/utils/statusCodes.js";
 import * as codeWorkspaceService from "./code-workspace.service.js";
+import type { SeoChange } from "./code-workspace.seo.js";
 import {
+  applySeoSchema,
   deleteFileSchema,
   renameFileSchema,
   saveFileSchema,
@@ -52,6 +54,22 @@ export const getProjectSeo = handle("check project SEO", async (req, res) => {
   return {
     data: await codeWorkspaceService.getProjectSeo(req.user!.id, projectId(req)),
     message: "SEO checks completed",
+  };
+});
+
+export const proposeProjectSeo = handle("draft SEO fixes", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  return {
+    data: await codeWorkspaceService.proposeProjectSeo(req.user!.id, projectId(req)),
+    message: "SEO draft prepared",
+  };
+});
+
+export const applyProjectSeo = handle("apply SEO fixes", async (req) => {
+  const { revision, changes } = validate<{ revision: string; changes: SeoChange[] }>(applySeoSchema, req.body);
+  return {
+    data: await codeWorkspaceService.saveProjectSeo(req.user!.id, projectId(req), revision, changes),
+    message: "SEO fixes applied",
   };
 });
 

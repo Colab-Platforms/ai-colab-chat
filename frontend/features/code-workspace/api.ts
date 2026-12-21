@@ -1,5 +1,5 @@
 import api from "@/lib/api";
-import type { CodeProjectDto, CodeProjectSummaryDto, CodeSeoCheck, CodeVersionDto } from "./types";
+import type { AppliedCodeSeo, CodeProjectDto, CodeProjectSummaryDto, CodeSeoChange, CodeSeoCheck, CodeSeoProposal, CodeVersionDto } from "./types";
 
 // REST calls for backend/src/modules/code-workspace (mounted at /api/code-projects).
 // All responses use the app-wide { status, data, message } envelope.
@@ -13,6 +13,12 @@ export const codeWorkspaceApi = {
 
   getSeoChecks: (id: number) =>
     api.get<{ data: CodeSeoCheck[] }>(`/code-projects/${id}/seo`).then((r) => r.data.data),
+
+  proposeSeo: (id: number) =>
+    api.post<{ data: CodeSeoProposal }>(`/code-projects/${id}/seo/proposal`).then((r) => r.data.data),
+
+  applySeo: (id: number, revision: string, changes: Pick<CodeSeoChange, "id" | "after">[]) =>
+    api.put<{ data: AppliedCodeSeo }>(`/code-projects/${id}/seo`, { revision, changes }).then((r) => r.data.data),
 
   renameProject: (id: number, title: string) => api.patch(`/code-projects/${id}`, { title }),
 

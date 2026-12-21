@@ -16,6 +16,7 @@ export interface OpenRouterJsonCompletionOptions {
   userContent: string;
   max_tokens?: number;
   temperature?: number;
+  signal?: AbortSignal;
 }
 
 /**
@@ -38,7 +39,7 @@ export const createOpenRouterJsonCompletion = async (
     response_format: { type: "json_object" },
     max_tokens: max_tokens ?? 400,
     temperature: temperature ?? 0.2,
-  } as any);
+  } as any, options.signal ? { signal: options.signal } : undefined);
 
   return completion;
 };

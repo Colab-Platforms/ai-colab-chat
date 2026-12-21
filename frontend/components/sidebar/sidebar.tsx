@@ -21,7 +21,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Plus, Search, Star, AudioLines, FolderArchive, Folder, SquarePen, FileText, ImageIcon, Clapperboard, Bot, Headset, type LucideIcon } from "lucide-react";
+import { Plus, Search, Star, AudioLines, FolderArchive, Folder, SquarePen, FileText, ImageIcon, Clapperboard, Bot, Headset, ListChecks, type LucideIcon } from "lucide-react";
 import { chatService, folderService } from "@/lib/services";
 import { getRouteUiSnapshot, subscribeRouteUi, useIsStarredRoute, useIsVoiceRoute, useIsAssetsRoute, useIsProjectsRoute, useActiveStudio } from "@/lib/route-ui-store";
 import { toast } from "@/lib/toast";
@@ -485,6 +485,25 @@ function SidebarInner({
           <Button
             variant="ghost"
             size="icon"
+            aria-label="SEO Agent"
+            className={`h-9 w-9 rounded-lg cursor-pointer ${
+              activeStudio === "seo"
+                ? "text-primary bg-primary/10 hover:bg-primary/15"
+                : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
+            }`}
+            onClick={() => { onMobileClose(); router.push("/seo-audit"); }}
+          >
+            <ListChecks className="w-4 h-4" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="right">SEO Agent</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
             className={`h-9 w-9 rounded-lg cursor-pointer ${
               isProjectsRoute
                 ? "text-primary bg-primary/10 hover:bg-primary/15"
@@ -586,6 +605,7 @@ function SidebarInner({
           <NavRow icon={FileText} label="Documents" active={activeStudio === "documents"} onClick={() => { onMobileClose(); router.push("/documents"); }} />
           <NavRow icon={ImageIcon} label="Image Studio" active={activeStudio === "image"} onClick={() => { onMobileClose(); router.push("/image-studio"); }} />
           <NavRow icon={Clapperboard} label="Video Studio" badge="New" active={activeStudio === "video"} onClick={() => { onMobileClose(); router.push("/video-studio"); }} />
+          <NavRow icon={ListChecks} label="SEO Agent" active={activeStudio === "seo"} onClick={() => { onMobileClose(); router.push("/seo-audit"); }} />
           <NavRow icon={FolderArchive} label="Assets" active={isAssetsRoute} onClick={() => { onMobileClose(); router.push("/assets"); }} />
           <NavRow icon={Star} label="Starred" active={isStarredRoute} onClick={() => { onMobileClose(); router.push("/starred"); }} />
           <NavRow icon={AudioLines} label="Voice chats" badge="Beta" active={isVoiceRoute} onClick={() => { onMobileClose(); router.push("/voice"); }} />

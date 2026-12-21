@@ -46,6 +46,24 @@ export interface CodeSeoCheck {
   issue: string | null;
 }
 
+export type CodeSeoChange = {
+  id: string;
+  label: string;
+  before: string;
+  after: string;
+};
+
+export type CodeSeoProposal = {
+  revision: string;
+  changes: CodeSeoChange[];
+};
+
+export type AppliedCodeSeo = {
+  content: string;
+  version: number;
+  checks: CodeSeoCheck[];
+};
+
 /** SSE events the backend emits for a code-workspace turn. */
 export type CodeStreamEvent =
   | {

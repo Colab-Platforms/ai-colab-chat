@@ -11,6 +11,8 @@ const authed = auth("USER", "ADMIN", "SUPERADMIN");
 router.get("/", authed, controller.listProjects);
 router.get("/:id", authed, controller.getProject);
 router.get("/:id/seo", authed, controller.getProjectSeo);
+router.post("/:id/seo/proposal", authed, controller.proposeProjectSeo);
+router.put("/:id/seo", authed, controller.applyProjectSeo);
 router.patch("/:id", authed, controller.updateProject);
 router.delete("/:id", authed, controller.deleteProject);
 

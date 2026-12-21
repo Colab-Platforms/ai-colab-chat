@@ -10,7 +10,7 @@ type RouteUiState = {
   studio: StudioRoute;
 };
 
-export type StudioRoute = "image" | "video" | "documents" | null;
+export type StudioRoute = "image" | "video" | "documents" | "seo" | null;
 
 const state: RouteUiState = {
   activeChatId: null,
@@ -44,7 +44,9 @@ export function setRouteUiFromPathname(pathname: string) {
         ? "video"
         : pathname === "/documents"
           ? "documents"
-          : null;
+          : pathname === "/seo-audit"
+            ? "seo"
+            : null;
 
   if (
     state.activeChatId === nextActiveChatId &&

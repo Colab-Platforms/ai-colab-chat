@@ -36,6 +36,7 @@ import vercelRoutes from "@/modules/vercel/vercel.route.js";
 import guestRoutes from "@/modules/guest/guest.route.js";
 import promptSuggestionRoutes from "@/modules/prompt-suggestion/prompt-suggestion.route.js";
 import autoModelRoutes from "@/modules/auto-model/auto-model.route.js";
+import seoAuditRoutes from "@/modules/seo-audit/seo-audit.route.js";
 
 
 
@@ -87,5 +88,6 @@ router.use("/vercel", vercelRoutes);
 router.use("/guest", guestRoutes);
 router.use("/prompt-suggestions", promptSuggestionRoutes);
 router.use("/auto-model", autoModelRoutes);
+router.use("/seo-audits", seoAuditRoutes);
 
 export default router;
