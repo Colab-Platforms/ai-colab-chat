@@ -383,19 +383,8 @@ For thoughts of suicide or self-harm: respond seriously and kindly, ask them to 
     data: { isDeleted: true, deletedAt: new Date() },
   });
 
+  const canPersistGradient = supportsAssistantGradientFields();
   for (const data of assistants) {
-    const canPersistGradient = supportsAssistantGradientFields();
-    const gradientData = canPersistGradient
-      ? {
-          bgFrom: (data as any).bgFrom ?? null,
-          bgVia: (data as any).bgVia ?? null,
-          bgTo: (data as any).bgTo ?? null,
-          bgFromDark: (data as any).bgFromDark ?? null,
-          bgViaDark: (data as any).bgViaDark ?? null,
-          bgToDark: (data as any).bgToDark ?? null,
-        }
-      : {};
-
     const {
       bgFrom,
       bgVia,
@@ -404,59 +393,44 @@ For thoughts of suicide or self-harm: respond seriously and kindly, ask them to 
       bgViaDark,
       bgToDark,
       ...baseData
-    } = data as any;
-    const existing = await prisma.assistant.findFirst({
-      where: { name: data.name },
-      select: { id: true },
+    } = data;
+    const seedSlug = data.name.toLowerCase().replace(/\s+/g, "-");
+    const existing = await prisma.assistant.findUnique({
+      where: { slug: seedSlug },
+      select: { slug: true },
     });
-    if (existing) {
-      try {
-        await prisma.assistant.update({
-          where: { id: existing.id },
-          data: {
-            ...baseData,
-            ...gradientData,
-            isDeleted: false,
-            deletedAt: null,
-            isActive: true,
-          },
-          select: { id: true },
-        });
-      } catch (error: any) {
-        if (error?.code !== "P2022") throw error;
-        await prisma.assistant.update({
-          where: { id: existing.id },
-          data: {
-            ...baseData,
-            isDeleted: false,
-            deletedAt: null,
-            isActive: true,
-          },
-          select: { id: true },
-        });
+    // Older rows can have a custom slug. Keep it when matching by name.
+    const legacy = existing ? null : await prisma.assistant.findFirst({
+      where: { name: data.name },
+      orderBy: { id: "asc" },
+      select: { slug: true },
+    });
+    const slug = legacy?.slug ?? seedSlug;
+    const activeData = { ...baseData, isDeleted: false, deletedAt: null, isActive: true };
+    const saveAssistant = (withGradient: boolean) => {
+      const settings = withGradient ? {
+        ...activeData,
+        bgFrom: bgFrom ?? null,
+        bgVia: bgVia ?? null,
+        bgTo: bgTo ?? null,
+        bgFromDark: bgFromDark ?? null,
+        bgViaDark: bgViaDark ?? null,
+        bgToDark: bgToDark ?? null,
+      } : activeData;
+      return prisma.assistant.upsert({
+        where: { slug },
+        create: { slug, ...settings },
+        update: settings,
+        select: { id: true },
+      });
+    };
+    try {
+      await saveAssistant(canPersistGradient);
+    } catch (error) {
+      if (!canPersistGradient || !(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== "P2022") {
+        throw error;
       }
-    } else {
-      try {
-        await prisma.assistant.create({
-          data: {
-            ...baseData,
-            ...gradientData,
-            slug: `${data.name.toLowerCase().replace(/\s+/g, "-")}`,
-            isActive: true,
-          },
-          select: { id: true },
-        });
-      } catch (error: any) {
-        if (error?.code !== "P2022") throw error;
-        await prisma.assistant.create({
-          data: {
-            ...baseData,
-            slug: `${data.name.toLowerCase().replace(/\s+/g, "-")}`,
-            isActive: true,
-          },
-          select: { id: true },
-        });
-      }
+      await saveAssistant(false);
     }
     console.log(`  ✅ Assistant: ${data.name}`);
   }
