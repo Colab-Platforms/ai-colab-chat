@@ -600,12 +600,25 @@ function SidebarInner({
             assistantsExpanded={agentsExpanded}
             setAssistantsExpanded={setAgentsExpanded}
             onAssistantSelected={handleAssistantSelected}
-          />
+          >
+            <button
+              type="button"
+              onClick={() => { onMobileClose(); router.push("/seo-audit"); }}
+              aria-current={activeStudio === "seo" ? "page" : undefined}
+              className={`w-full flex items-center gap-2 pl-9 pr-3 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                activeStudio === "seo"
+                  ? "bg-accent-soft text-accent-ink font-medium"
+                  : "text-foreground hover:bg-sidebar-accent"
+              }`}
+            >
+              <ListChecks className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
+              <span className="truncate flex-1 text-left">SEO Agent</span>
+            </button>
+          </AssistantsSection>
 
           <NavRow icon={FileText} label="Documents" active={activeStudio === "documents"} onClick={() => { onMobileClose(); router.push("/documents"); }} />
           <NavRow icon={ImageIcon} label="Image Studio" active={activeStudio === "image"} onClick={() => { onMobileClose(); router.push("/image-studio"); }} />
           <NavRow icon={Clapperboard} label="Video Studio" badge="New" active={activeStudio === "video"} onClick={() => { onMobileClose(); router.push("/video-studio"); }} />
-          <NavRow icon={ListChecks} label="SEO Agent" active={activeStudio === "seo"} onClick={() => { onMobileClose(); router.push("/seo-audit"); }} />
           <NavRow icon={FolderArchive} label="Assets" active={isAssetsRoute} onClick={() => { onMobileClose(); router.push("/assets"); }} />
           <NavRow icon={Star} label="Starred" active={isStarredRoute} onClick={() => { onMobileClose(); router.push("/starred"); }} />
           <NavRow icon={AudioLines} label="Voice chats" badge="Beta" active={isVoiceRoute} onClick={() => { onMobileClose(); router.push("/voice"); }} />

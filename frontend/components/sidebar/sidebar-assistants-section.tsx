@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, type Dispatch, type ElementType, type SetStateAction } from "react";
+import { memo, type Dispatch, type ElementType, type ReactNode, type SetStateAction } from "react";
 import * as LucideIcons from "lucide-react";
 import { Bot, ChevronRight, type LucideIcon } from "lucide-react";
 import { useTheme } from "@/context/theme-context";
@@ -18,6 +18,7 @@ export const AssistantsSection = memo(function AssistantsSection({
   assistantsHasMore,
   onLoadMoreAssistants,
   onAssistantSelected,
+  children,
 }: {
   title?: string;
   icon?: LucideIcon;
@@ -28,10 +29,11 @@ export const AssistantsSection = memo(function AssistantsSection({
   assistantsHasMore?: boolean;
   onLoadMoreAssistants?: () => void;
   onAssistantSelected: (assistant: Assistant) => void;
+  children?: ReactNode;
 }) {
   const { theme } = useTheme();
 
-  if (assistants.length === 0) return null;
+  if (assistants.length === 0 && !children) return null;
 
   return (
     <>
@@ -69,9 +71,11 @@ export const AssistantsSection = memo(function AssistantsSection({
           </button>
         );
       })}
+      {assistantsExpanded && children}
     </>
   );
 }, (prev, next) => {
+  if (prev.children !== next.children) return false;
   if (prev.assistantsExpanded !== next.assistantsExpanded) return false;
   if (Boolean(prev.assistantsHasMore) !== Boolean(next.assistantsHasMore)) return false;
   if (prev.onLoadMoreAssistants !== next.onLoadMoreAssistants) return false;
