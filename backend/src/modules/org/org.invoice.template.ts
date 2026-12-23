@@ -60,7 +60,8 @@ export const orgInvoiceTemplate = `
     <div class="party" style="text-align: right;">
       <div class="label">From</div>
       <div class="value">
-        <strong>Colab Platforms</strong><br />
+        <strong>Colab Platforms Ltd</strong><br />
+        GSTIN: 27AAACJ0114B1ZG<br />
         B-202, Takshashila, Samant Estate,<br />
         Goregaon East, Mumbai - 400063
       </div>

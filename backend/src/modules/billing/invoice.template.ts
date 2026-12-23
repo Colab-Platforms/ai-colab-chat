@@ -87,7 +87,8 @@ export const invoiceTemplate = `
     <div class="party" style="text-align: right;">
       <div class="label">From</div>
       <div class="value">
-        <strong>Colab Platforms</strong><br />
+        <strong>Colab Platforms Ltd</strong><br />
+        GSTIN: 27AAACJ0114B1ZG<br />
         B-202, Takshashila, Samant Estate,<br />
         Goregaon East, Mumbai - 400063
       </div>
@@ -168,7 +169,8 @@ export const invoiceTemplate = `
 
   <div class="footer">
     <div class="footer-address">
-      <strong>Colab Platforms</strong>
+      <strong>Colab Platforms Ltd</strong>
+      GSTIN: 27AAACJ0114B1ZG<br />
       B-202, Takshashila, Samant Estate,<br />
       Goregaon East, Mumbai - 400063
     </div>
